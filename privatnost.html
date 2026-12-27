@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Politika privatnosti | Skripto</title>
+    <link rel="stylesheet" href="css/stil.css">
+</head>
+
+<body>
+
+    <!-- NAVIGACIJA -->
+    <header>
+        <nav class="navigacija">
+
+            <a href="index.html" class="logo">Skripto<span>.</span></a>
+
+            <div class="izbornik">
+
+                <span class="trenutna_stranica">Skripto</span>
+            
+                <button class="gumb_izbornik" id="gumbIzbornik" type="button"
+                    aria-label="Otvori navigaciju" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            
+                <ul class="izbornik_linkovi" id="izbornikLinkovi">
+                    <li><a href="index.html">Početna</a></li>
+                    <li><a href="skripte.html">Skripte</a></li>
+                    <li><a href="o-nama.html">O nama</a></li>
+                    <li><a href="upload.html">Pošalji skriptu</a></li>
+                    <li><a href="kontakt.html">Kontakt</a></li>
+                    <li><a href="profil.html">Moj profil</a></li>
+                </ul>
+            
+            </div>
+
+        </nav>
+    </header>
+
+<main>
+<div class="auth-container">
+<h1>Politika privatnosti</h1>
+<p>Voditelj obrade: [IME I PREZIME / NAZIV], kontakt: [E-MAIL].</p>
+<h2>Koje podatke obrađujemo</h2>
+<p>Ime, prezime, korisničko ime, e-mail adresu, poslane datoteke i njihove opise, lajkove, prijave skripti te tehničke podatke (npr. IP adresu) koje bilježe naši pružatelji usluga. Preglednik pohranjuje podatke potrebne za prijavu i lajkove.</p>
+<h2>Zašto i na temelju čega</h2>
+<p>Radi vođenja računa i objave skripti (izvršavanje usluge) te radi sigurnosti i sprječavanja zlouporabe (legitimni interes). Korisničko ime autora javno je uz objavljenu skriptu.</p>
+<h2>Tko obrađuje podatke za nas</h2>
+<p>Supabase (baza, prijava i datoteke), Cloudflare (mreža i zaštita od botova), GitHub (posluživanje stranice) i [PRUŽATELJ E-MAILA]. Neki od njih mogu obrađivati podatke izvan EU-a.</p>
+<h2>Koliko dugo</h2>
+<p>[UPIŠI ROK, npr. dok račun postoji i najviše X dana nakon brisanja].</p>
+<h2>Tvoja prava</h2>
+<p>Možeš tražiti pristup, ispravak, brisanje, ograničenje ili prijenos podataka i uložiti prigovor slanjem e-maila na gornju adresu. Pritužbu možeš podnijeti Agenciji za zaštitu osobnih podataka (AZOP).</p>
+</div>
+</main>
+<footer>
+    <p><a href="privatnost.html">Politika privatnosti</a> · <a href="uvjeti.html">Uvjeti korištenja</a></p>
+</footer>
+<script>
+    // HAMBURGER NAVIGACIJA
+
+    const gumbIzbornik = document.getElementById("gumbIzbornik");
+    const izbornikLinkovi = document.getElementById("izbornikLinkovi");
+
+    gumbIzbornik.addEventListener("click", function () {
+
+        gumbIzbornik.classList.toggle("aktivno");
+        izbornikLinkovi.classList.toggle("aktivno");
+
+        const otvoren = izbornikLinkovi.classList.contains("aktivno");
+
+        gumbIzbornik.setAttribute("aria-expanded", otvoren);
+    });
+
+    // Zatvaranje klikom izvan izbornika
+    document.addEventListener("click", function (event) {
+
+        if (!event.target.closest(".izbornik")) {
+            gumbIzbornik.classList.remove("aktivno");
+            izbornikLinkovi.classList.remove("aktivno");
+            gumbIzbornik.setAttribute("aria-expanded", "false");
+        }
+
+    });
+
+    // Zatvaranje nakon odabira stranice
+    izbornikLinkovi.querySelectorAll("a").forEach(function (link) {
+
+        link.addEventListener("click", function () {
+            gumbIzbornik.classList.remove("aktivno");
+            izbornikLinkovi.classList.remove("aktivno");
+            gumbIzbornik.setAttribute("aria-expanded", "false");
+        });
+
+    });
+</script>
+
+</body>
+</html>

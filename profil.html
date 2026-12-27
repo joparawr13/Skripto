@@ -60,6 +60,9 @@
     <button id="odjava">Odjavi se</button>
     <p id="poruka"></p>
 </main>
+<footer>
+    <p><a href="privatnost.html">Politika privatnosti</a> · <a href="uvjeti.html">Uvjeti korištenja</a></p>
+</footer>
 <script>
     // HAMBURGER NAVIGACIJA
 
@@ -147,7 +150,7 @@ async function ucitajProfil() {
         return;
     }
 
-    // Ako profil ne postoji, pokušaj ga napraviti
+    // Stvaranje profila koji još ne postoji
     if (!profil) {
         const noviProfil = {
             id: user.id,

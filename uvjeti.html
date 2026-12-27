@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uvjeti korištenja | Skripto</title>
+    <link rel="stylesheet" href="css/stil.css">
+</head>
+
+<body>
+
+    <!-- NAVIGACIJA -->
+    <header>
+        <nav class="navigacija">
+
+            <a href="index.html" class="logo">Skripto<span>.</span></a>
+
+            <div class="izbornik">
+
+                <span class="trenutna_stranica">Skripto</span>
+            
+                <button class="gumb_izbornik" id="gumbIzbornik" type="button"
+                    aria-label="Otvori navigaciju" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            
+                <ul class="izbornik_linkovi" id="izbornikLinkovi">
+                    <li><a href="index.html">Početna</a></li>
+                    <li><a href="skripte.html">Skripte</a></li>
+                    <li><a href="o-nama.html">O nama</a></li>
+                    <li><a href="upload.html">Pošalji skriptu</a></li>
+                    <li><a href="kontakt.html">Kontakt</a></li>
+                    <li><a href="profil.html">Moj profil</a></li>
+                </ul>
+            
+            </div>
+
+        </nav>
+    </header>
+
+<main>
+<div class="auth-container">
+<h1>Uvjeti korištenja</h1>
+<p>Korištenjem Skripta prihvaćaš ova pravila.</p>
+<h2>Što smiješ objaviti</h2>
+<p>Samo materijale koje si sam/a izradio/la ili za koje imaš dopuštenje za dijeljenje.</p>
+<h2>Što nije dopušteno</h2>
+<p>Tuđi autorski materijali bez dopuštenja (npr. prezentacije profesora ili knjige), ispiti i rješenja koja se ne smiju dijeliti, tuđi osobni podaci te uvredljiv ili štetan sadržaj.</p>
+<h2>Provjera i uklanjanje</h2>
+<p>Skripte pregledava administrator. Spornu skriptu možeš prijaviti gumbom „Prijavi skriptu“ ili na [E-MAIL]. Sadržaj i račune koji krše pravila možemo ukloniti.</p>
+<h2>Odgovornost</h2>
+<p>Autor odgovara za ono što objavi. Ne jamčimo točnost skripti.</p>
+</div>
+</main>
+<footer>
+    <p><a href="privatnost.html">Politika privatnosti</a> · <a href="uvjeti.html">Uvjeti korištenja</a></p>
+</footer>
+<script>
+    // HAMBURGER NAVIGACIJA
+
+    const gumbIzbornik = document.getElementById("gumbIzbornik");
+    const izbornikLinkovi = document.getElementById("izbornikLinkovi");
+
+    gumbIzbornik.addEventListener("click", function () {
+
+        gumbIzbornik.classList.toggle("aktivno");
+        izbornikLinkovi.classList.toggle("aktivno");
+
+        const otvoren = izbornikLinkovi.classList.contains("aktivno");
+
+        gumbIzbornik.setAttribute("aria-expanded", otvoren);
+    });
+
+    // Zatvaranje klikom izvan izbornika
+    document.addEventListener("click", function (event) {
+
+        if (!event.target.closest(".izbornik")) {
+            gumbIzbornik.classList.remove("aktivno");
+            izbornikLinkovi.classList.remove("aktivno");
+            gumbIzbornik.setAttribute("aria-expanded", "false");
+        }
+
+    });
+
+    // Zatvaranje nakon odabira stranice
+    izbornikLinkovi.querySelectorAll("a").forEach(function (link) {
+
+        link.addEventListener("click", function () {
+            gumbIzbornik.classList.remove("aktivno");
+            izbornikLinkovi.classList.remove("aktivno");
+            gumbIzbornik.setAttribute("aria-expanded", "false");
+        });
+
+    });
+</script>
+
+</body>
+</html>

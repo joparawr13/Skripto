@@ -88,6 +88,9 @@
             </p>
         </div>
     </main>
+<footer>
+    <p><a href="privatnost.html">Politika privatnosti</a> · <a href="uvjeti.html">Uvjeti korištenja</a></p>
+</footer>
 </body>
 
 </html>
@@ -131,6 +134,7 @@
 </script>
 
 <script type="module">
+import { captchaToken, resetCaptcha } from './captcha.js';
 
     import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
@@ -198,10 +202,21 @@
 
         try {
             // Registracija korisnika
+            const { data: zauzet, error: provjeraError } =
+                await supabase.rpc("username_zauzet", { p_username: username });
+
+            if (provjeraError) throw provjeraError;
+
+            if (zauzet) {
+                throw new Error("Ovaj username već postoji. Odaberi drugi.");
+            }
+
             const { data, error } = await supabase.auth.signUp({
                 email: email,
                 password: lozinka,
                 options: {
+                    emailRedirectTo: "https://skripto.net/profil.html",
+                    captchaToken: captchaToken(),
                     data: {
                         ime: ime,
                         prezime: prezime,
@@ -220,10 +235,14 @@
                 throw error;
             }
 
+            // Uz potvrdu e-maila nema sesije dok korisnik ne klikne poveznicu.
+            // Profil se tada stvara pri prvom otvaranju stranice profil.html.
             if (!data.session) {
-                throw new Error(
-                    "Registracija nije dovršena automatskom prijavom. Provjeri Supabase postavke potvrde e-maila."
-                );
+                poruka.textContent =
+                    "Provjeri e-mail i klikni poveznicu za potvrdu računa.";
+                forma.reset();
+                gumb.textContent = "E-mail je poslan";
+                return;
             }
 
             // Spremanje podataka u tablicu profili
@@ -255,6 +274,7 @@
             }, 1000);
 
         } catch (error) {
+            resetCaptcha();
             console.error("Greška pri registraciji:", error);
 
             if (error.code === "23505") {

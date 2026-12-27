@@ -130,6 +130,7 @@
         <h2>Skripto<span>.</span></h2>
         <p>Sve skripte na jednom mjestu.</p>
         <p>© 2026 JR-RIS Projekt.</p>
+        <p><a href="privatnost.html">Politika privatnosti</a> · <a href="uvjeti.html">Uvjeti korištenja</a></p>
     </footer>
 </body>
 </html>
@@ -212,6 +213,40 @@ if (!guestId) {
 
 let trenutniKorisnik = null;
 
+async function prijaviSkriptu(skripta) {
+    const { data: sesija } = await supabase.auth.getSession();
+
+    if (!sesija.session) {
+        alert("Za prijavu skripte moraš se prijaviti u račun.");
+        window.location.href = "prijava.html";
+        return;
+    }
+
+    const razlog = prompt("Zašto prijavljuješ ovu skriptu? (najmanje 5 znakova)");
+    if (razlog === null) return;
+
+    const { error } = await supabase
+        .from("prijave_skripti")
+        .insert({ skripta_id: skripta.id, razlog: razlog.trim() });
+
+    if (!error) alert("Hvala, prijava je poslana.");
+    else if (error.code === "23505") alert("Ovu si skriptu već prijavio/la.");
+    else alert("Prijava nije poslana. Razlog mora imati 5 do 500 znakova.");
+}
+
+let brojPrikazanih = 30;
+const gumbJos = document.createElement("button");
+gumbJos.type = "button";
+gumbJos.className = "gumb";
+gumbJos.textContent = "Prikaži još";
+gumbJos.style.display = "none";
+gumbJos.style.margin = "20px auto";
+spremnik.after(gumbJos);
+gumbJos.addEventListener("click", () => {
+    brojPrikazanih += 30;
+    primijeniFiltre();
+});
+
 // =========================================
 // PROVJERA PRIJAVLJENOG KORISNIKA
 // =========================================
@@ -290,6 +325,14 @@ async function dohvatiLajkove(skriptaId) {
 // =========================================
 
 async function promijeniLajk(skripta, gumb) {
+
+    const { data: sesija } = await supabase.auth.getSession();
+
+    if (!sesija.session) {
+        alert("Za lajkanje se moraš prijaviti.");
+        window.location.href = "prijava.html";
+        return;
+    }
 
     gumb.disabled = true;
 
@@ -385,8 +428,10 @@ async function prikaziSkripte(skripte) {
         return;
     }
 
-    // Prikaz najviše 30 skripti
-    const prikazaneSkripte = skripte.slice(0, 30);
+    // Prikaz po 30 skripti
+    const prikazaneSkripte = skripte.slice(0, brojPrikazanih);
+    gumbJos.style.display =
+        skripte.length > brojPrikazanih ? "block" : "none";
 
     const kartice = await Promise.all(
         prikazaneSkripte.map(async (skripta) => {
@@ -541,6 +586,13 @@ async function prikaziSkripte(skripte) {
             });
 
             kartica.appendChild(gumb);
+
+            const gumbPrijava = document.createElement("button");
+            gumbPrijava.type = "button";
+            gumbPrijava.className = "gumb_prijavi";
+            gumbPrijava.textContent = "Prijavi skriptu";
+            gumbPrijava.addEventListener("click", () => prijaviSkriptu(skripta));
+            kartica.appendChild(gumbPrijava);
 
             return kartica;
         })

@@ -77,12 +77,19 @@
         <p id="poruka"></p>
 
         <p class="auth-poruka">
+            <a href="zaboravljena-lozinka.html">Zaboravljena lozinka?</a>
+        </p>
+
+        <p class="auth-poruka">
             Nemaš račun?
             <a href="registracija.html">Registriraj se</a>
         </p>
 
     </div>
 </main>
+<footer>
+    <p><a href="privatnost.html">Politika privatnosti</a> · <a href="uvjeti.html">Uvjeti korištenja</a></p>
+</footer>
 <script>
     // HAMBURGER NAVIGACIJA
 
@@ -122,13 +129,13 @@
     });
 </script>
 <script type="module">
+import { captchaToken, resetCaptcha } from './captcha.js';
 
 import { createClient } from
 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
 const SUPABASE_URL = "https://baza.josiprasan.workers.dev";
 
-// Koristi isti publishable/anon ključ kao u registracija.html.
 const SUPABASE_KEY = "x";
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -153,7 +160,8 @@ forma.addEventListener("submit", async function(event) {
 
         const { data, error } = await supabase.auth.signInWithPassword({
             email: email,
-            password: lozinka
+            password: lozinka,
+            options: { captchaToken: captchaToken() }
         });
 
         if (error) {
@@ -173,6 +181,8 @@ forma.addEventListener("submit", async function(event) {
         poruka.textContent = "Greška: " + error.message;
 
     } finally {
+
+        resetCaptcha();
 
         gumb.disabled = false;
         gumb.textContent = "Prijavi se";

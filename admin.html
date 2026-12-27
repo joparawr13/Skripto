@@ -65,6 +65,9 @@
 
             <div id="lista-skripti"></div>
 
+            <h2>Prijavljene skripte</h2>
+            <div id="lista-prijava"></div>
+
         </section>
 
     </main>
@@ -72,6 +75,7 @@
     <!-- FOOTER -->
     <footer>
         <p>&copy; 2026 <span>Skripto</span>. Sva prava pridržana.</p>
+        <p><a href="privatnost.html">Politika privatnosti</a> · <a href="uvjeti.html">Uvjeti korištenja</a></p>
     </footer>
 
     <!-- HAMBURGER NAVIGACIJA -->
@@ -129,7 +133,6 @@
 
         const SUPABASE_URL = "https://baza.josiprasan.workers.dev";
 
-        // Ovdje upiši svoj postojeći anon/publishable ključ
         const SUPABASE_KEY = "x";
 
         const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -182,7 +185,64 @@
             administrator = true;
 
             ucitajSkripte();
+            ucitajPrijave();
 
+        }
+
+        // PRIJAVE KORISNIKA
+        async function ucitajPrijave() {
+
+            const lista = document.getElementById("lista-prijava");
+
+            const { data, error } = await supabase
+                .from("prijave_skripti")
+                .select("id, razlog, skripta_id, skripte(naslov, putanja_datoteke)")
+                .order("stvoreno");
+
+            lista.textContent = error
+                ? "Greška pri učitavanju prijava."
+                : data.length === 0 ? "Nema prijava." : "";
+
+            (data || []).forEach(p => {
+
+                const kartica = document.createElement("article");
+                kartica.className = "admin-kartica";
+
+                const tekst = document.createElement("p");
+                tekst.textContent = (p.skripte?.naslov || "Skripta") + ": " + p.razlog;
+                kartica.appendChild(tekst);
+
+                const dodaj = (naziv, radnja) => {
+                    const g = document.createElement("button");
+                    g.textContent = naziv;
+                    g.addEventListener("click", radnja);
+                    kartica.appendChild(g);
+                };
+
+                dodaj("Pregledaj PDF", async () => {
+                    const { data: d } = await supabase.storage
+                        .from("skripte")
+                        .createSignedUrl(p.skripte.putanja_datoteke, 60);
+                    if (d) window.location.href = d.signedUrl;
+                });
+
+                dodaj("Ukloni skriptu", async () => {
+                    if (!confirm("Ukloniti skriptu sa stranice?")) return;
+                    const { error: e } = await supabase.from("skripte")
+                        .update({ status: "rejected" }).eq("id", p.skripta_id);
+                    if (e) return alert("Greška pri uklanjanju.");
+                    await supabase.from("prijave_skripti")
+                        .delete().eq("skripta_id", p.skripta_id);
+                    ucitajPrijave();
+                });
+
+                dodaj("Odbaci prijavu", async () => {
+                    await supabase.from("prijave_skripti").delete().eq("id", p.id);
+                    ucitajPrijave();
+                });
+
+                lista.appendChild(kartica);
+            });
         }
 
         // UČITAVANJE SKRIPTI NA ČEKANJU

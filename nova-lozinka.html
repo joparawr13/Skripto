@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova lozinka | Skripto</title>
+    <link rel="stylesheet" href="css/stil.css">
+</head>
+
+<body>
+
+    <!-- NAVIGACIJA -->
+    <header>
+        <nav class="navigacija">
+
+            <a href="index.html" class="logo">Skripto<span>.</span></a>
+
+            <div class="izbornik">
+
+                <span class="trenutna_stranica">Skripto</span>
+            
+                <button class="gumb_izbornik" id="gumbIzbornik" type="button"
+                    aria-label="Otvori navigaciju" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            
+                <ul class="izbornik_linkovi" id="izbornikLinkovi">
+                    <li><a href="index.html">Početna</a></li>
+                    <li><a href="skripte.html">Skripte</a></li>
+                    <li><a href="o-nama.html">O nama</a></li>
+                    <li><a href="upload.html">Pošalji skriptu</a></li>
+                    <li><a href="kontakt.html">Kontakt</a></li>
+                    <li><a href="profil.html">Moj profil</a></li>
+                </ul>
+            
+            </div>
+
+        </nav>
+    </header>
+
+<main>
+<div class="auth-container">
+<h1>Nova lozinka</h1>
+<form class="auth-form">
+<label for="lozinka">Nova lozinka</label>
+<input type="password" id="lozinka" minlength="8" required>
+<label for="potvrda">Ponovi lozinku</label>
+<input type="password" id="potvrda" minlength="8" required>
+<button type="submit">Spremi lozinku</button>
+</form>
+<p id="poruka"></p>
+</div>
+</main>
+<footer>
+    <p><a href="privatnost.html">Politika privatnosti</a> · <a href="uvjeti.html">Uvjeti korištenja</a></p>
+</footer>
+<script>
+    // HAMBURGER NAVIGACIJA
+
+    const gumbIzbornik = document.getElementById("gumbIzbornik");
+    const izbornikLinkovi = document.getElementById("izbornikLinkovi");
+
+    gumbIzbornik.addEventListener("click", function () {
+
+        gumbIzbornik.classList.toggle("aktivno");
+        izbornikLinkovi.classList.toggle("aktivno");
+
+        const otvoren = izbornikLinkovi.classList.contains("aktivno");
+
+        gumbIzbornik.setAttribute("aria-expanded", otvoren);
+    });
+
+    // Zatvaranje klikom izvan izbornika
+    document.addEventListener("click", function (event) {
+
+        if (!event.target.closest(".izbornik")) {
+            gumbIzbornik.classList.remove("aktivno");
+            izbornikLinkovi.classList.remove("aktivno");
+            gumbIzbornik.setAttribute("aria-expanded", "false");
+        }
+
+    });
+
+    // Zatvaranje nakon odabira stranice
+    izbornikLinkovi.querySelectorAll("a").forEach(function (link) {
+
+        link.addEventListener("click", function () {
+            gumbIzbornik.classList.remove("aktivno");
+            izbornikLinkovi.classList.remove("aktivno");
+            gumbIzbornik.setAttribute("aria-expanded", "false");
+        });
+
+    });
+</script>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL = "https://baza.josiprasan.workers.dev";
+const supabase = createClient(SUPABASE_URL, "x");
+const forma = document.querySelector("form");
+const poruka = document.getElementById("poruka");
+forma.addEventListener("submit", async e => {
+    e.preventDefault();
+    const lozinka = document.getElementById("lozinka").value;
+    if (lozinka !== document.getElementById("potvrda").value) {
+        poruka.textContent = "Lozinke se ne podudaraju.";
+        return;
+    }
+    const { data } = await supabase.auth.getSession();
+    if (!data.session) {
+        poruka.textContent = "Poveznica je istekla. Zatraži novu.";
+        return;
+    }
+    const { error } = await supabase.auth.updateUser({ password: lozinka });
+    if (error) {
+        poruka.textContent = "Greška: " + error.message;
+        return;
+    }
+    poruka.textContent = "Lozinka je promijenjena.";
+    setTimeout(() => location.href = "profil.html", 1500);
+});
+</script>
+</body>
+</html>
