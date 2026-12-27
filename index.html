@@ -43,7 +43,6 @@
         </nav>
     </header>
 
-
     <main>
 
         <section class="naslovna_nova">
@@ -63,7 +62,6 @@
                 <img src="naslovna.png" alt="Ilustracija studenata">
             </div>
         </section>
-
 
         <!-- STATISTIKA -->
         <section class="statistika">
@@ -85,7 +83,6 @@
 
         </section>
 
-
         <!-- NAJNOVIJE OBJAVLJENE SKRIPTE -->
         <section class="skripte">
 
@@ -105,7 +102,6 @@
 
         </section>
 
-
         <!-- POZIV NA SLANJE SKRIPTI -->
         <section class="poziv">
 
@@ -124,7 +120,6 @@
 
     </main>
 
-
     <!-- PODNOŽJE -->
     <footer>
 
@@ -135,7 +130,6 @@
         <p>© 2026 JR-RIS Projekt.</p>
 
     </footer>
-
 
     <!-- SUPABASE -->
     <script>
@@ -177,19 +171,17 @@
         });
     </script>
 
-    
     <script type="module">
 
         import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
         // SUPABASE POSTAVKE
 
-        const SUPABASE_URL = "https://ebcmpselssykwnnitqrj.supabase.co";
+        const SUPABASE_URL = "https://baza.josiprasan.workers.dev";
 
-        const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImViY21wc2Vsc3N5a3dubml0cXJqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM0NzA1ODAsImV4cCI6MjEwOTA0NjU4MH0.T8mRezFMw8eOajO5l8L6-6129b4Lt5Y66ZHRy0i_pzI";
+        const SUPABASE_KEY = "x";
 
         const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
-
 
         // DOHVACANJE NAJNOVIJIH SKRIPTI
 
@@ -293,9 +285,7 @@
 
         }
 
-
         // DOHVACANJE STATISTIKE
-
 
         async function dohvatiStatistiku() {
             const { data, error } = await supabase.rpc("dohvati_javnu_statistiku");
@@ -316,9 +306,6 @@
                     data[0].broj_preuzimanja;
             }
         }
-
-
-
 
         // POKRETANJE FUNKCIJA
 

@@ -127,10 +127,10 @@
         import { createClient } from
             'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
-        const SUPABASE_URL = "https://ebcmpselssykwnnitqrj.supabase.co";
+        const SUPABASE_URL = "https://baza.josiprasan.workers.dev";
 
         // Ovdje upiši svoj postojeći anon/publishable ključ
-        const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImViY21wc2Vsc3N5a3dubml0cXJqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM0NzA1ODAsImV4cCI6MjEwOTA0NjU4MH0.T8mRezFMw8eOajO5l8L6-6129b4Lt5Y66ZHRy0i_pzI";
+        const SUPABASE_KEY = "x";
 
         const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -139,7 +139,6 @@
         const brojSkripti = document.getElementById("broj-skripti");
 
         let administrator = false;
-
 
         // SIGURAN PRIKAZ TEKSTA
         function siguranTekst(tekst) {
@@ -153,7 +152,6 @@
             })[znak]);
 
         }
-
 
         // PROVJERA ADMINISTRATORSKIH OVLASTI
         async function provjeriAdmina() {
@@ -186,7 +184,6 @@
             ucitajSkripte();
 
         }
-
 
         // UČITAVANJE SKRIPTI NA ČEKANJU
         async function ucitajSkripte() {
@@ -299,7 +296,6 @@
 
         }
 
-
         // KLIKOVI NA GUMBE
         listaSkripti.addEventListener("click", async function(event) {
 
@@ -309,7 +305,6 @@
 
             const id = gumb.dataset.id;
             const akcija = gumb.dataset.akcija;
-
 
             // PREGLED PDF-A
             if (akcija === "pregled") {
@@ -346,7 +341,6 @@
                 return;
 
             }
-
 
             // ODOBRAVANJE I ODBIJANJE
             if (akcija === "odobri" || akcija === "odbij") {
@@ -396,7 +390,6 @@
 
         });
 
-
         // ODJAVA
         const gumbOdjava = document.getElementById("odjava");
 
@@ -413,7 +406,6 @@
             });
 
         }
-
 
         // POKRETANJE ADMIN PANELA
         provjeriAdmina();

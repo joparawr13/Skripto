@@ -177,19 +177,16 @@
         import { createClient } from
             'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
-
         // PODACI ZA POVEZIVANJE
 
-        const SUPABASE_URL = "https://ebcmpselssykwnnitqrj.supabase.co";
-        const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImViY21wc2Vsc3N5a3dubml0cXJqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM0NzA1ODAsImV4cCI6MjEwOTA0NjU4MH0.T8mRezFMw8eOajO5l8L6-6129b4Lt5Y66ZHRy0i_pzI";
+        const SUPABASE_URL = "https://baza.josiprasan.workers.dev";
+        const SUPABASE_KEY = "x";
 
         const supabase = createClient(
             SUPABASE_URL,
             SUPABASE_KEY
         );
 
-
-        
 // =========================================
 // HTML ELEMENTI
 // =========================================
@@ -215,7 +212,6 @@ if (!guestId) {
 
 let trenutniKorisnik = null;
 
-
 // =========================================
 // PROVJERA PRIJAVLJENOG KORISNIKA
 // =========================================
@@ -231,7 +227,6 @@ async function provjeriKorisnika() {
 
     trenutniKorisnik = data.user;
 }
-
 
 // =========================================
 // FORMATIRANJE BROJA STUDENATA
@@ -255,7 +250,6 @@ function formatirajStudente(broj) {
 
     return broj + " studenata";
 }
-
 
 // =========================================
 // UČITAVANJE BROJA LAJKOVA
@@ -290,7 +284,6 @@ async function dohvatiLajkove(skriptaId) {
 
     return podaci;
 }
-
 
 // =========================================
 // PROMJENA LAJKA
@@ -338,7 +331,6 @@ async function promijeniLajk(skripta, gumb) {
     }
 }
 
-
 // =========================================
 // UČITAVANJE SKRIPTI IZ BAZE
 // =========================================
@@ -375,7 +367,6 @@ async function ucitajSkripte() {
 
     primijeniFiltre();
 }
-
 
 // =========================================
 // PRIKAZ SKRIPTI NA STRANICI
@@ -561,7 +552,6 @@ async function prikaziSkripte(skripte) {
     });
 }
 
-
 // =========================================
 // PRETRAŽIVANJE I SORTIRANJE
 // =========================================
@@ -615,7 +605,6 @@ function primijeniFiltre() {
     prikaziSkripte(filtriraneSkripte);
 }
 
-
 // =========================================
 // OTVARANJE I ZATVARANJE SORTIRANJA
 // =========================================
@@ -624,7 +613,6 @@ gumbSortiraj.addEventListener("click", () => {
 
     opcijeSortiranja.classList.toggle("aktivno");
 });
-
 
 // ODABIR NAČINA SORTIRANJA
 
@@ -643,7 +631,6 @@ gumb.addEventListener("click", () => {
 });
 });
 
-
 // ZATVARANJE KLIKOM IZVAN IZBORNIKA
 
 document.addEventListener("click", (event) => {
@@ -656,7 +643,6 @@ document.addEventListener("click", (event) => {
     }
 });
 
-
 // =========================================
 // PRETRAŽIVANJE
 // =========================================
@@ -664,7 +650,6 @@ document.addEventListener("click", (event) => {
 pretraga.addEventListener("input", () => {
     primijeniFiltre();
 });
-
 
 // =========================================
 // POKRETANJE STRANICE
@@ -678,3 +663,6 @@ async function pokreniStranicu() {
 
 pokreniStranicu();
 </script>
+
+</body>
+</html>
